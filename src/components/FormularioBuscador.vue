@@ -22,6 +22,3 @@ const buscarContacto = (nombre: string) => {
       </div>
 </template>
 
-  
-<style>
-</style>

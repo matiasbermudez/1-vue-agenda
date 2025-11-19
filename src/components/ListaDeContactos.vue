@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import BotonBorrar from './BotonBorrar.vue';
 
+
 type Contacto = {
     id: number;
     name:  string;
@@ -9,7 +10,8 @@ type Contacto = {
     recompensa?: number;
 }
 defineProps<{listaDeContactos : Contacto[] }>();
-const emit = defineEmits(["borrar-contacto"]);
+const emit = defineEmits(["borrar-contacto" , "editar-contacto"]);
+
 </script>
 <template>
     <div class="w-full ">
@@ -28,7 +30,7 @@ const emit = defineEmits(["borrar-contacto"]);
                     <td class="p-3 border-b-2">{{ contacto.phone }}</td>
                     <td class="p-3 border-b-2"> {{ contacto.email }} </td>
                     <td class="p-3 border-b-2 flex justify-center">
-                        <a href="#" class="py-2 px-4 bg-blue-800 rounded-full"> Editar </a>
+                        <button href="#" class="py-2 px-4 bg-blue-800 rounded-full" @click="emit('editar-contacto', contacto)"> Editar </button>
                         <BotonBorrar :id="contacto.id"
                                      @borrar-contacto="emit('borrar-contacto', $event)"/>
                     </td>
